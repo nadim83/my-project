@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Bazar Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">E-Bazar<span>.</span></div>
+        <div class="nav-links">
+            <button id="btn-user" class="active-nav" onclick="toggleView('user')">Shop</button>
+            <button id="btn-admin" onclick="toggleView('admin')">Admin Panel</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="user-view" class="view-section">
+            <div class="header-text">
+                <h2>Explore Products</h2>
+                <p>Premium quality items just for you</p>
+            </div>
+            <div class="search-box" style="text-align: center; margin-bottom: 20px;">
+                <input type="text" id="search-input" onkeyup="searchProduct()" placeholder="Search products..." style="width: 80%; padding: 12px 20px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.8); backdrop-filter: blur(5px); font-size: 16px;">
+            </div>
+            <div id="category-filter-bar" style="display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-bottom: 20px; white-space: nowrap; scrollbar-width: none;"></div>
+            <div id="category-container"></div>
+        </div>
+
+        <div id="admin-view" class="view-section hidden">
+            <div class="admin-grid">
+                <div class="glass-card">
+                    <h3>Add New Product</h3>
+                    <input type="text" id="p-name" placeholder="Product Name">
+                    <input type="number" id="p-price" placeholder="Price (৳)">
+                    <input type="text" id="p-category" placeholder="Category (e.g. Gadgets)">
+                    <input type="file" id="p-image" accept="image/*">
+                    <button class="btn-primary" onclick="saveProduct()">Publish Product</button>
+                </div>
+                
+                <div class="glass-card">
+                    <h3>Manage Products</h3>
+                    <div id="admin-product-list" style="max-height: 450px; overflow-y: auto; padding-right: 5px;"></div>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Customer Orders</h3>
+                    <div id="admin-orders"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-modal" class="modal-bg">
+        <div class="modal-card">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-product-name"></h3>
+            <div class="form-group">
+                <div class="price-calc-area" style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #e2e8f0;">
+                    <p id="modal-price-tag" style="font-weight: bold; color: #6366f1; margin: 0;"></p>
+                    <label style="font-size: 12px; color: #64748b; display: block; margin-top: 10px;">Quantity:</label>
+                    <input type="number" id="cust-qty" value="1" min="1" oninput="updateTotalPrice()" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                    <p id="total-calc-price" style="margin: 10px 0 0 0; font-weight: 800; color: #10b981; font-size: 18px;"></p>
+                </div>
+                <input type="text" id="cust-name" placeholder="Your Name">
+                <input type="text" id="cust-phone" placeholder="Phone Number">
+                <textarea id="cust-address" placeholder="Delivery Address"></textarea>
+                <button class="btn-confirm" onclick="confirmOrder()">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="receipt-modal" class="modal-bg" style="display:none; z-index: 2000;">
+        <div class="modal-card" id="receipt-content" style="background: white; color: #333; max-width: 400px; padding: 0;"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "আপনার_নতুন_API_KEY", 
+            authDomain: "kenakata-v2.firebaseapp.com",
+            projectId: "kenakata-v2",
+            storageBucket: "kenakata-v2.firebasestorage.app",
+            messagingSenderId: "আপনার_SenderID",
+            appId: "আপনার_AppID"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore(); 
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
